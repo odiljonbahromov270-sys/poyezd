@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINO-LOFI: Tungi Poyezd & Vinyl Kafe</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        mahogany: {
+                            950: '#120C0A',
+                            900: '#1C1411',
+                            800: '#281C17',
+                            700: '#3A2821'
+                        },
+                        brass: {
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706'
+                        },
+                        cream: {
+                            50: '#FBF8F3',
+                            100: '#F5EFE6',
+                            200: '#E6DCCA'
+                        },
+                        sage: {
+                            300: '#6EE7B7',
+                            400: '#4ADE80'
+                        },
+                        midnight: '#0B132B'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Shinam Tungi Poyezd Vagoni & Vinil Kafe Dizayni */
+        :root {
+            --wood-dark: #1C1411;
+            --espresso: #281C17;
+            --brass-glow: rgba(245, 158, 11, 0.28);
+            --cream-paper: #F5EFE6;
+        }
+
+        * {
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: #D97706 #1C1411;
+        }
+
+        body {
+            background-color: #140E0C;
+            background-image:
+                radial-gradient(circle at 20% 10%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 85% 25%, rgba(110, 231, 183, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 50% 95%, rgba(217, 119, 6, 0.12) 0%, transparent 55%),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 28px);
+            color: #F5EFE6;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Yog'och va Jez Ramkali Vagon Paneli */
+        .cabin-booth {
+            background: linear-gradient(165deg, rgba(42, 29, 24, 0.96) 0%, rgba(26, 18, 15, 0.98) 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.28);
+            border-radius: 24px;
+            box-shadow:
+                0 22px 48px rgba(0, 0, 0, 0.65),
+                inset 0 1px 0 rgba(251, 191, 36, 0.22),
+                inset 0 0 32px rgba(245, 158, 11, 0.05);
+            position: relative;
+        }
+
+        /* Taktil Jez Tugmalar */
+        .btn-brass {
+            background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+            color: #1C1411;
+            font-weight: 700;
+            border: 1px solid #FDE68A;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            transition: all 0.14s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .btn-brass:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+        }
+        .btn-brass:active {
+            transform: translateY(1px);
+        }
+
+        .btn-wood {
+            background: rgba(58, 40, 33, 0.85);
+            color: #F5EFE6;
+            border: 1px solid rgba(251, 191, 36, 0.26);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: all 0.14s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .btn-wood:hover {
+            border-color: #FBBF24;
+            background: rgba(74, 52, 43, 0.95);
+        }
+
+        .btn-sage {
+            background: linear-gradient(180deg, #6EE7B7 0%, #10B981 100%);
+            color: #06281E;
+            font-weight: 700;
+            border: 1px solid #A7F3D0;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+            transition: all 0.14s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+        .btn-sage:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        /* Analog Mikser Slayderlari */
+        input[type="range"].lofi-slider {
+            -webkit-appearance: none;
+            background: #140E0C;
+            height: 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 191, 36, 0.32);
+        }
+        input[type="range"].lofi-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 22px;
+            border-radius: 6px;
+            background: linear-gradient(180deg, #FDE68A 0%, #D97706 100%);
+            border: 1.5px solid #1C1411;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+        }
+
+        /* Vinil Plastinka Grooves */
+        .vinyl-grooves {
+            background:
+                radial-gradient(circle, transparent 28%, rgba(255,255,255,0.04) 29%, transparent 30%, rgba(255,255,255,0.04) 42%, transparent 43%, rgba(255,255,255,0.05) 56%, transparent 57%, rgba(255,255,255,0.04) 70%, transparent 71%),
+                conic-gradient(from 35deg, #111111, #27272A, #0E0E10, #2E2E32, #111111);
+        }
+
+        /* Perforatsiyali Vintage Poyezd Chiptasi */
+        .vintage-ticket {
+            background-color: #F5EFE6;
+            color: #1C1411;
+            background-image: radial-gradient(rgba(28, 20, 17, 0.06) 1px, transparent 0);
+            background-size: 14px 14px;
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+        .ticket-perforation {
+            border-top: 2px dashed rgba(28, 20, 17, 0.35);
+            position: relative;
+        }
+        .ticket-perforation::before,
+        .ticket-perforation::after {
+            content: '';
+            position: absolute;
+            top: -11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #1F1512;
+        }
+        .ticket-perforation::before { left: -24px; }
+        .ticket-perforation::after { right: -24px; }
+
+        /* Reversi Toshlari */
+        .reversi-disc {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+        }
+        .reversi-disc.flipping {
+            transform: scale(0.82) rotateY(180deg);
+        }
+
+        @keyframes lampFlicker {
+            0%, 100% { opacity: 0.95; }
+            50% { opacity: 1; }
+            75% { opacity: 0.9; }
+        }
+        .warm-lamp-glow {
+            animation: lampFlicker 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-3 sm:p-5 md:p-7 font-sans antialiased">
+
+    <!-- Bildirishnomalar Konteyneri -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ASOSIY VAGON-RESTORAN VA VINIL KAFE KONTENERI -->
+    <div class="max-w-7xl mx-auto space-y-6">
+
+        <!-- YUQORI POYEZD MARSHRUTI VA VAGON BOSHQARUV PANELI -->
+        <header class="cabin-booth p-4 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Chap: Vagon Nomi va Chiroq -->
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400/30 to-amber-700/20 border border-amber-400/50 flex items-center justify-center warm-lamp-glow shrink-0">
+                        <span class="text-3xl">🚂</span>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-mono tracking-wider text-amber-400">
+                            <span>TOSHKENT → SAMARQAND → BUXORO TUNGI EKSPRESS</span>
+                            <span>•</span>
+                            <span class="text-emerald-300">VAGON №04 (PANORAMA LOUNGE)</span>
+                        </div>
+                        <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-cream-50 tracking-tight mt-0.5">
+                            KINO-LOFI: Tungi Poyezd & Vinyl Kafe
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- O'ng: Jonli Marshrut Progressi va Soat -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="bg-[#140E0C] border border-amber-500/30 rounded-2xl px-4 py-2.5 min-w-[230px]">
+                        <div class="flex justify-between text-[11px] font-mono text-amber-300/90 mb-1">
+                            <span>Toshkent</span>
+                            <span id="route-current-station" class="text-emerald-300 font-bold">Samarqandga yaqinlashmoqda</span>
+                            <span>Buxoro</span>
+                        </div>
+                        <div class="w-full h-2 bg-mahogany-800 rounded-full overflow-hidden border border-amber-500/20">
+                            <div id="route-progress-bar" class="h-full bg-gradient-to-r from-amber-500 via-amber-300 to-emerald-400 transition-all duration-700" style="width: 62%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#140E0C] border border-amber-500/30 rounded-2xl px-4 py-2 text-center flex flex-col justify-center">
+                        <span class="text-[10px] font-mono uppercase text-amber-400/80">Vagon Vaqti</span>
+                        <span id="cabin-live-clock" class="font-mono text-lg font-bold text-cream-50">23:42:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tezkor Bo'limlarga O'tish Tugmalari -->
+            <nav class="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-amber-500/20">
+                <a href="#mod-vinyl" class="btn-wood px-3.5 py-1.5 rounded-xl text-xs font-semibold">📀 1. Vinyl & Radio Mikser</a>
+                <a href="#mod-window" class="btn-wood px-3.5 py-1.5 rounded-xl text-xs font-semibold">🌃 2. Tungi Deraza Manzarasi</a>
+                <a href="#mod-barista" class="btn-wood px-3.5 py-1.5 rounded-xl text-xs font-semibold">☕ 3. Barista & Choyxona</a>
+                <a href="#mod-tickets" class="btn-wood px-3.5 py-1.5 rounded-xl text-xs font-semibold">🎫 4. Yo‘lovchi Chiptalari</a>
+                <a href="#mod-reversi" class="btn-wood px-3.5 py-1.5 rounded-xl text-xs font-semibold">♟ 5. Kupe Reversi O‘yini</a>
+            </nav>
+        </header>
+
+        <!-- 1-QATOR: VINYL & RADIO MIKSER (CHAP) + TUNGI DERAZA MANZARASI (O'NG) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+            <!-- 1-MODUL: VINYL & RADIO MIKSER (5 ustun) -->
+            <section id="mod-vinyl" class="xl:col-span-5 cabin-booth p-5 sm:p-6 flex flex-col justify-between space-y-5">
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-xs uppercase tracking-widest text-amber-400">01 // ANALOG LO-FI PLEYER</span>
+                        <span id="turntable-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#140E0C] border border-amber-500/30 text-amber-300">
+                            ● TO‘XTATILGAN
+                        </span>
+                    </div>
+                    <h2 class="font-serif text-2xl font-bold text-cream-50 mt-1">1. Vinyl & Radio Mikser</h2>
+                    <p class="text-xs sm:text-sm text-cream-200/80">Plastinkani bosing yoki aylantirib «scratch» qiling, fon muhiti ovozlarini aralashtiring.</p>
+                </div>
+
+                <!-- Yog'och Vinil Aylantirgich (Turntable) -->
+                <div class="bg-[#140E0C] border-2 border-amber-500/35 rounded-2xl p-4 sm:p-5 relative flex flex-col items-center justify-center shadow-inner">
+                    <div class="relative w-52 h-52 sm:w-60 sm:h-60 flex items-center justify-center">
+                        <!-- Aylanuvchi Vinil Plastinka -->
+                        <div id="vinyl-disc"
+                            class="w-full h-full rounded-full vinyl-grooves border-4 border-zinc-800 shadow-2xl flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-none"
+                            title="Bosing yoki barmoq bilan aylantiring (Scratch)">
+                            <!-- Markaziy Yorliq (Label) -->
+                            <div id="vinyl-label" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-amber-500 border-4 border-[#1C1411] flex flex-col items-center justify-center text-center p-1 shadow-md pointer-events-none">
+                                <span class="text-[9px] font-mono font-bold uppercase text-[#1C1411] tracking-tighter">KINO-LOFI</span>
+                                <span id="vinyl-label-title" class="font-serif text-[11px] font-bold text-[#1C1411] leading-tight mt-0.5">Tungi Yomg‘ir</span>
+                                <div class="w-3 h-3 rounded-full bg-[#140E0C] border border-amber-200 mt-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Harakatlanuvchi Tonarm (Igna dastagi) -->
+                        <div id="vinyl-tonearm"
+                            style="transform: rotate(-28deg); transform-origin: 18px 18px; transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);"
+                            class="absolute -top-2 -right-2 w-24 h-44 pointer-events-none z-10">
+                            <svg viewBox="0 0 90 170" class="w-full h-full drop-shadow-lg">
+                                <!-- Asosiy jez halqa -->
+                                <circle cx="22" cy="22" r="14" fill="#D97706" stroke="#FDE68A" stroke-width="2"/>
+                                <circle cx="22" cy="22" r="6" fill="#1C1411"/>
+                                <!-- Metall tayoqcha -->
+                                <path d="M22 22 L48 118 L34 146" fill="none" stroke="#E5E7EB" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Ignali boshcha (Cartridge) -->
+                                <rect x="25" y="138" width="14" height="22" rx="3" transform="rotate(24 32 148)" fill="#F59E0B" stroke="#1C1411" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Boshqaruv Tugmalari -->
+                    <div class="flex items-center gap-3 mt-4">
+                        <button id="vinyl-play-btn" onclick="toggleVinylPlayback()" class="btn-brass px-5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                            <span id="vinyl-play-icon">▶</span>
+                            <span id="vinyl-play-text">Ignani Tushirish (Play)</span>
+                        </button>
+                        <button onclick="nextVinylRecord()" class="btn-wood px-3.5 py-2 rounded-xl text-xs font-semibold">
+                            ⏭ Keyingi Plastinka
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 ta Plastinka Tanlovi -->
+                <div class="grid grid-cols-2 gap-2" id="vinyl-records-grid">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+
+                <!-- 4 Kanalli Kafe & Poyezd Muhiti Mikseri -->
+                <div class="bg-[#140E0C]/90 border border-amber-500/25 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="text-[11px] font-mono uppercase text-amber-400 tracking-wider">ATMOSFERA MIKSERI (JONLI OVOZ)</div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span>📀 Vinil shitirlashi</span>
+                                <span id="vol-crackle-val" class="text-amber-400">45%</span>
+                            </div>
+                            <input type="range" id="vol-crackle" min="0" max="100" value="45" class="lofi-slider w-full" oninput="updateLofiMixer()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span>🚆 Poyezd relsi ritmi</span>
+                                <span id="vol-train-val" class="text-amber-400">50%</span>
+                            </div>
+                            <input type="range" id="vol-train" min="0" max="100" value="50" class="lofi-slider w-full" oninput="updateLofiMixer()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span>🌧 Deraza yomg‘iri</span>
+                                <span id="vol-rain-val" class="text-emerald-300">35%</span>
+                            </div>
+                            <input type="range" id="vol-rain" min="0" max="100" value="35" class="lofi-slider w-full" oninput="updateLofiMixer()">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1">
+                                <span>☕ Kafe qo‘ng‘irog‘i</span>
+                                <span id="vol-cafe-val" class="text-emerald-300">25%</span>
+                            </div>
+                            <input type="range" id="vol-cafe" min="0" max="100" value="25" class="lofi-slider w-full" oninput="updateLofiMixer()">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2-MODUL: TUNGI DERAZA MANZARASI (7 ustun) -->
+            <section id="mod-window" class="xl:col-span-7 cabin-booth p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-emerald-300">02 // PANORAMALI KUPENING TUNGI OYNASI</span>
+                        <h2 class="font-serif text-2xl font-bold text-cream-50 mt-1">2. Tungi Deraza Manzarasi</h2>
+                        <p class="text-xs sm:text-sm text-cream-200/80">Ob-havoni almashtiring, poyezd tezligini oshiring yoki «Bug‘langan Oyna» rejimida barmoq bilan rasm chizing!</p>
+                    </div>
+
+                    <!-- Ob-havo Tugmalari -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setWindowWeather('rain')" id="weather-btn-rain" class="btn-brass px-3 py-1.5 rounded-xl text-xs">🌧 Yomg‘ir</button>
+                        <button onclick="setWindowWeather('snow')" id="weather-btn-snow" class="btn-wood px-3 py-1.5 rounded-xl text-xs">❄️ Qor</button>
+                        <button onclick="setWindowWeather('clear')" id="weather-btn-clear" class="btn-wood px-3 py-1.5 rounded-xl text-xs">🌙 Oydin Tun</button>
+                        <button onclick="setWindowWeather('fog')" id="weather-btn-fog" class="btn-wood px-3 py-1.5 rounded-xl text-xs">🌫 Bug‘langan Oyna</button>
+                    </div>
+                </div>
+
+                <!-- Poyezd Derazasi Kanvasi (Jez ramkali) -->
+                <div class="rounded-3xl border-[6px] border-[#3B2820] outline outline-2 outline-amber-500/40 bg-[#0B132B] overflow-hidden relative h-[350px] sm:h-[410px] shadow-2xl">
+                    <canvas id="train-window-canvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+
+                    <!-- Yuqori Chap Indikator -->
+                    <div class="absolute top-3 left-3 bg-[#140E0C]/80 backdrop-blur-md border border-amber-500/35 px-3 py-1 rounded-full text-xs font-mono text-amber-300 flex items-center gap-2 pointer-events-none">
+                        <span>🚄 Tezlik: <strong id="window-speed-badge">110 km/soat</strong></span>
+                    </div>
+
+                    <!-- Bug'langan oyna bo'yicha maslahat -->
+                    <div id="fog-wipe-hint" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#140E0C]/90 border border-emerald-400/50 text-emerald-300 px-3.5 py-1.5 rounded-full text-xs font-mono pointer-events-none">
+                        ✋ Bug‘langan oynani barmoq yoki sichqoncha bilan artib manzarani oching!
+                    </div>
+                </div>
+
+                <!-- Tezlik Slayderi va Oynani Qayta Bug'lash -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-[#140E0C]/90 border border-amber-500/25 rounded-2xl p-3.5">
+                    <div class="sm:col-span-8">
+                        <div class="flex justify-between text-xs font-mono mb-1.5">
+                            <span>Poyezd Harakat Tezligi:</span>
+                            <span id="speed-slider-label" class="text-amber-400 font-bold">110 km/soat (Ekspress)</span>
+                        </div>
+                        <input type="range" id="train-speed-slider" min="0" max="220" value="110" class="lofi-slider w-full" oninput="updateTrainSpeedLabel()">
+                    </div>
+                    <div class="sm:col-span-4 flex justify-end">
+                        <button onclick="resetWindowFog()" class="btn-wood w-full sm:w-auto px-4 py-2 rounded-xl text-xs font-semibold">
+                            💨 Oynani Qayta Bug‘lash
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 2-QATOR: BARISTA & CHOYXONA LABORATORIYASI (6) + YO'LOVCHI CHIPTALARI (6) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+
+            <!-- 3-MODUL: BARISTA & CHOYXONA LABORATORIYASI (6 ustun) -->
+            <section id="mod-barista" class="xl:col-span-6 cabin-booth p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-amber-400">03 // VAGON-RESTORAN MAXSUS ICHIMLIKLAR</span>
+                    <h2 class="font-serif text-2xl font-bold text-cream-50 mt-1">3. Barista & Choyxona Laboratoriyasi</h2>
+                    <p class="text-xs sm:text-sm text-cream-200/80">Asos, qo‘shimcha va sharqona ziravorlarni tanlab o‘z mualliflik ichimligingizni tayyorlang.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                    <!-- Shisha Stakan Kanvasi -->
+                    <div class="sm:col-span-5 bg-[#140E0C] border border-amber-500/30 rounded-2xl h-[250px] relative overflow-hidden flex flex-col items-center justify-center">
+                        <canvas id="barista-cup-canvas" class="w-full h-full block"></canvas>
+                        <div id="crafted-drink-title" class="absolute bottom-2.5 inset-x-2 text-center font-serif text-xs sm:text-sm font-bold text-amber-300 bg-[#1C1411]/90 py-1 px-2 rounded-lg border border-amber-500/25">
+                            «Tungi Samarqand Latte»
+                        </div>
+                    </div>
+
+                    <!-- Ingredientlar Konstruktori -->
+                    <div class="sm:col-span-7 space-y-3">
+                        <div>
+                            <div class="text-[11px] font-mono text-amber-300 mb-1">1. ASOS (ICHIMLIK TURI):</div>
+                            <div class="grid grid-cols-2 gap-1.5" id="drink-base-options"></div>
+                        </div>
+
+                        <div>
+                            <div class="text-[11px] font-mono text-emerald-300 mb-1">2. QO‘SHIMCHA QATLAM:</div>
+                            <div class="grid grid-cols-3 gap-1.5" id="drink-topping-options"></div>
+                        </div>
+
+                        <div>
+                            <div class="text-[11px] font-mono text-amber-300 mb-1">3. ZIRAVOR VA SIROP:</div>
+                            <div class="grid grid-cols-2 gap-1.5" id="drink-spice-options"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ta'm Profili Ko'rsatkichlari -->
+                <div class="grid grid-cols-4 gap-2 bg-[#140E0C]/90 border border-amber-500/20 rounded-2xl p-3 text-center">
+                    <div>
+                        <div class="text-[10px] font-mono text-cream-200/70">SHIRINLIK</div>
+                        <div class="w-full h-1.5 bg-mahogany-800 rounded-full mt-1 overflow-hidden">
+                            <div id="bar-sweet" class="h-full bg-amber-400 transition-all" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono text-cream-200/70">ACHCHIQLIK</div>
+                        <div class="w-full h-1.5 bg-mahogany-800 rounded-full mt-1 overflow-hidden">
+                            <div id="bar-bitter" class="h-full bg-orange-500 transition-all" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono text-cream-200/70">ISSIQLIK</div>
+                        <div class="w-full h-1.5 bg-mahogany-800 rounded-full mt-1 overflow-hidden">
+                            <div id="bar-warmth" class="h-full bg-rose-400 transition-all" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono text-cream-200/70">ENERGIYA</div>
+                        <div class="w-full h-1.5 bg-mahogany-800 rounded-full mt-1 overflow-hidden">
+                            <div id="bar-energy" class="h-full bg-emerald-400 transition-all" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buyurtma Tugmasi va Chek -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <button onclick="serveCraftedDrink()" class="btn-brass px-4 py-2.5 rounded-xl text-xs sm:text-sm shrink-0">
+                        🛎 Buyurtmani Qabul Qilish
+                    </button>
+                    <div id="barista-receipt-log" class="text-xs font-mono text-emerald-300 bg-[#140E0C] border border-emerald-500/25 px-3 py-2 rounded-xl flex-1 truncate">
+                        Chek: Hali buyurtma berilmagan
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4-MODUL: YO'LOVCHI KUNDALIGI & CHIPTALAR (6 ustun) -->
+            <section id="mod-tickets" class="xl:col-span-6 cabin-booth p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-emerald-300">04 // PERFORATSIYALI VINTAGE CHIPTALAR</span>
+                        <h2 class="font-serif text-2xl font-bold text-cream-50 mt-1">4. Yo‘lovchi Kundaligi & Chiptalar</h2>
+                        <p class="text-xs sm:text-sm text-cream-200/80">Safar taassurotingizni yozing, manzil muhrini bosing va chiptani saqlang.</p>
+                    </div>
+                    <span id="tickets-total-badge" class="font-mono text-xs bg-[#140E0C] border border-amber-500/30 text-amber-300 px-3 py-1 rounded-full">
+                        0 ta chipta
+                    </span>
+                </div>
+
+                <!-- Chipta Yaratish Formasi -->
+                <form onsubmit="issuePassengerTicket(event)" class="bg-[#140E0C]/90 border border-amber-500/25 rounded-2xl p-3.5 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-4">
+                            <label class="block text-[10px] font-mono text-amber-400 mb-1">MANZIL MUHRI:</label>
+                            <select id="ticket-stamp-select" class="w-full bg-[#1C1411] border border-amber-500/40 rounded-xl px-2.5 py-2 text-xs font-mono font-bold text-amber-300 focus:outline-none">
+                                <option value="SAMARQAND">🏛 SAMARQAND</option>
+                                <option value="BUXORO">🕌 BUXORO</option>
+                                <option value="XIVA">🏰 XIVA</option>
+                                <option value="CHIMYON">🏔 CHIMYON</option>
+                                <option value="KOSMOS">🌌 KOSMOS</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-8">
+                            <label class="block text-[10px] font-mono text-amber-400 mb-1">SAFAR QAYDI YOKI ORZU:</label>
+                            <input type="text" id="ticket-note-input" required placeholder="Deraza ortida yulduzlar va issiq qahva hidi..." class="w-full bg-[#1C1411] border border-amber-500/40 rounded-xl px-3 py-2 text-xs text-cream-50 placeholder-cream-200/40 focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap gap-1" id="ticket-filter-pills">
+                            <button type="button" onclick="filterTickets('Barchasi')" class="btn-brass px-2.5 py-1 rounded-lg text-[11px]">Barchasi</button>
+                            <button type="button" onclick="filterTickets('SAMARQAND')" class="btn-wood px-2.5 py-1 rounded-lg text-[11px]">Samarqand</button>
+                            <button type="button" onclick="filterTickets('BUXORO')" class="btn-wood px-2.5 py-1 rounded-lg text-[11px]">Buxoro</button>
+                            <button type="button" onclick="filterTickets('XIVA')" class="btn-wood px-2.5 py-1 rounded-lg text-[11px]">Xiva</button>
+                            <button type="button" onclick="filterTickets('CHIMYON')" class="btn-wood px-2.5 py-1 rounded-lg text-[11px]">Chimyon</button>
+                            <button type="button" onclick="filterTickets('KOSMOS')" class="btn-wood px-2.5 py-1 rounded-lg text-[11px]">Kosmos</button>
+                        </div>
+
+                        <button type="submit" class="btn-sage px-4 py-1.5 rounded-xl text-xs">
+                            ✒️ Chiptaga Muhr Bosish
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Saqlangan Vintage Chiptalar Ro'yxati -->
+                <div id="tickets-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[260px] overflow-y-auto pr-1">
+                    <!-- JS orqali render qilinadi -->
+                </div>
+            </section>
+        </div>
+
+        <!-- 5-MODUL: KUPE SHAXMATI & REVERSI (TO'LIQ KENGLIKDA) -->
+        <section id="mod-reversi" class="cabin-booth p-5 sm:p-6">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-amber-400">05 // VAGON KUPESIDAGI STOL O‘YINI</span>
+                    <h2 class="font-serif text-2xl font-bold text-cream-50 mt-1">5. Kupe Reversi (Othello) — Provodnik AI ga Qarshi</h2>
+                    <p class="text-xs sm:text-sm text-cream-200/80">Raqib toshlarini ikki tomondan o‘rab oling va ularni o‘zingizning rangga aylantiring.</p>
+                </div>
+
+                <!-- O'yin Boshqaruvi -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <select id="reversi-ai-level" class="bg-[#140E0C] border border-amber-500/40 rounded-xl px-3 py-2 text-xs font-mono text-amber-300 focus:outline-none">
+                        <option value="easy">AI Darajasi: Oson (Sayohatchi)</option>
+                        <option value="medium" selected>AI Darajasi: O‘rta (Provodnik)</option>
+                    </select>
+                    <button onclick="undoReversiMove()" class="btn-wood px-3.5 py-2 rounded-xl text-xs font-semibold">↩ Yurishni Qaytarish</button>
+                    <button onclick="initReversiGame()" class="btn-brass px-4 py-2 rounded-xl text-xs">🔄 Yangi O‘yin</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- 8x8 Yog'och Reversi Taxtasi -->
+                <div class="lg:col-span-7 flex justify-center">
+                    <div class="p-3 sm:p-4 rounded-2xl bg-[#140E0C] border-4 border-[#3E2A22] shadow-2xl w-full max-w-[440px]">
+                        <div id="reversi-board-grid" class="grid grid-cols-8 gap-1 sm:gap-1.5 aspect-square bg-[#1E3A2F] p-1.5 sm:p-2 rounded-xl border border-emerald-500/30">
+                            <!-- 64 katak JS orqali yaratiladi -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hisoblar va O'yin Holati Paneli -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#140E0C] border border-amber-500/35 rounded-2xl p-4 text-center">
+                            <div class="flex items-center justify-center gap-2 text-xs font-mono text-amber-300">
+                                <span class="w-4 h-4 rounded-full bg-cream-100 border border-amber-500 inline-block"></span>
+                                <span>SIZ (FIL SUYAGI)</span>
+                            </div>
+                            <div id="reversi-score-player" class="font-serif text-4xl font-bold text-cream-50 mt-2">2</div>
+                        </div>
+
+                        <div class="bg-[#140E0C] border border-emerald-500/35 rounded-2xl p-4 text-center">
+                            <div class="flex items-center justify-center gap-2 text-xs font-mono text-emerald-300">
+                                <span class="w-4 h-4 rounded-full bg-[#1C1411] border-2 border-amber-500 inline-block"></span>
+                                <span>PROVODNIK AI</span>
+                            </div>
+                            <div id="reversi-score-ai" class="font-serif text-4xl font-bold text-amber-400 mt-2">2</div>
+                        </div>
+                    </div>
+
+                    <div id="reversi-turn-banner" class="bg-[#140E0C]/90 border border-amber-500/30 rounded-2xl p-4 text-center font-mono text-xs sm:text-sm text-amber-300">
+                        Sizning navbatingiz! Oltin nuqtali kataklardan birini tanlang.
+                    </div>
+
+                    <div class="bg-[#140E0C]/75 border border-amber-500/20 rounded-2xl p-4 text-xs text-cream-200/80 space-y-1.5">
+                        <div class="font-bold text-amber-300 font-mono">QISQACHA QOIDA:</div>
+                        <p>• O‘z toshingizni shunday joylashtiringki, sizning yangi va eski toshingiz orasida Provodnik AI ning kamida bitta toshi qolsin.</p>
+                        <p>• Burchak kataklar eng kuchli strategik nuqtalar hisoblanadi!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASTKI VAGON IMZOSI -->
+        <footer class="text-center text-xs font-mono text-cream-200/55 py-2">
+            KINO-LOFI: Tungi Poyezd & Vinyl Kafe • Barcha ovozlar real vaqtda brauzerda sintezlanadi
+        </footer>
+    </div>
+
+    <!-- TO'LIQ INTERAKTIV JAVASCRIPT DVIGATELI -->
+    <script>
+        /* ==========================================================================
+           0. BILDIRISHNOMALAR, JONLI SOAT VA MARSHRUT PROGRESSI
+           ========================================================================== */
+        function showToast(msg, accent = '#FBBF24') {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'bg-[#1C1411]/95 backdrop-blur-md border px-4 py-2.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-medium text-cream-50 flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0';
+            el.style.borderColor = accent;
+            el.innerHTML = `<span style="color:${accent}">✦</span><span>${msg}</span>`;
+            box.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 2600);
+        }
+
+        function updateCabinClockAndRoute() {
+            const now = new Date();
+            document.getElementById('cabin-live-clock').textContent = now.toTimeString().slice(0, 8);
+            const secProgress = ((now.getMinutes() * 60 + now.getSeconds()) % 3600) / 3600;
+            const pct = Math.round(15 + secProgress * 75);
+            document.getElementById('route-progress-bar').style.width = pct + '%';
+
+            const stationEl = document.getElementById('route-current-station');
+            if (pct < 42) stationEl.textContent = 'Jizzax dovonidan o‘tmoqda';
+            else if (pct < 72) stationEl.textContent = 'Samarqandga yaqinlashmoqda';
+            else stationEl.textContent = 'Buxoro yo‘nalishida';
+        }
+        setInterval(updateCabinClockAndRoute, 1000);
+
+        /* ==========================================================================
+           1. VINYL & RADIO MIKSER (WEB AUDIO API LO-FI SYNTH + SCRATCHABLE TURNTABLE)
+           ========================================================================== */
+        const VINYL_RECORDS = [
+            {
+                id: 0,
+                title: 'Tungi Yomg‘ir',
+                genre: 'Lo-Fi Jazz',
+                color: '#F59E0B',
+                bpm: 74,
+                chords: [
+                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                    [220.00, 261.63, 329.63, 392.00], // Am7
+                    [174.61, 220.00, 261.63, 329.63], // Fmaj7
+                    [196.00, 246.94, 293.66, 349.23]  // G7
+                ]
+            },
+            {
+                id: 1,
+                title: 'Samarqand Ekspress',
+                genre: 'Chillhop Beat',
+                color: '#6EE7B7',
+                bpm: 82,
+                chords: [
+                    [293.66, 349.23, 440.00, 523.25], // Dm7
+                    [196.00, 246.94, 293.66, 392.00], // G6
+                    [261.63, 329.63, 392.00, 493.88], // Cmaj7
+                    [220.00, 261.63, 329.63, 440.00]  // Am7
+                ]
+            },
+            {
+                id: 2,
+                title: 'Kuzgi Kafe',
+                genre: 'Warm Bossa',
+                color: '#FB7185',
+                bpm: 68,
+                chords: [
+                    [246.94, 293.66, 369.99, 440.00], // Bm7
+                    [164.81, 207.65, 246.94, 293.66], // E7
+                    [220.00, 277.18, 329.63, 415.30], // Amaj7
+                    [185.00, 220.00, 277.18, 329.63]  // F#m7
+                ]
+            },
+            {
+                id: 3,
+                title: 'Yulduzli Tun',
+                genre: 'Deep Ambient',
+                color: '#60A5FA',
+                bpm: 60,
+                chords: [
+                    [174.61, 220.00, 261.63, 329.63], // Fmaj7
+                    [164.81, 196.00, 246.94, 293.66], // Em7
+                    [146.83, 174.61, 220.00, 261.63], // Dm7
+                    [130.81, 196.00, 246.94, 293.66]  // Cmaj9
+                ]
+            }
+        ];
+
+        let currentRecordIdx = 0;
+        let isVinylPlaying = false;
+        let vinylAngle = 0;
+        let isScratching = false;
+        let lastScratchAngle = 0;
+
+        let audioCtx = null;
+        let ambienceNodes = null;
+        let chordTimer = null;
+        let chordStep = 0;
+
+        function ensureAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function initVinylRecordsUI() {
+            const grid = document.getElementById('vinyl-records-grid');
+            grid.innerHTML = VINYL_RECORDS.map((rec, i) => `
+                <button onclick="selectVinylRecord(${i})" id="rec-btn-${i}"
+                    class="p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 ${i === 0 ? 'bg-amber-500/20 border-amber-400' : 'bg-[#140E0C] border-amber-500/20 hover:border-amber-400/60'}">
+                    <span class="w-4 h-4 rounded-full shrink-0 border border-black" style="background:${rec.color}"></span>
+                    <div class="overflow-hidden">
+                        <div class="text-xs font-bold text-cream-50 truncate">${rec.title}</div>
+                        <div class="text-[10px] font-mono text-cream-200/70">${rec.genre} • ${rec.bpm} BPM</div>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function selectVinylRecord(idx) {
+            currentRecordIdx = idx;
+            const rec = VINYL_RECORDS[idx];
+            document.getElementById('vinyl-label').style.backgroundColor = rec.color;
+            document.getElementById('vinyl-label-title').textContent = rec.title;
+
+            VINYL_RECORDS.forEach((_, i) => {
+                const btn = document.getElementById(`rec-btn-${i}`);
+                btn.className = i === idx
+                    ? 'p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 bg-amber-500/20 border-amber-400'
+                    : 'p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 bg-[#140E0C] border-amber-500/20 hover:border-amber-400/60';
+            });
+
+            if (isVinylPlaying) {
+                restartLofiChordLoop();
+            }
+            playNeedleDropSound();
+            showToast(`Plastinka qo‘yildi: «${rec.title}» (${rec.genre})`, rec.color);
+        }
+
+        function nextVinylRecord() {
+            selectVinylRecord((currentRecordIdx + 1) % VINYL_RECORDS.length);
+        }
+
+        function playNeedleDropSound() {
+            try {
+                const ctx = ensureAudio();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(140, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.25, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.17);
+            } catch (e) {}
+        }
+
+        function playScratchSound(speedDelta) {
+            try {
+                const ctx = ensureAudio();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                const freq = Math.min(900, Math.max(110, Math.abs(speedDelta) * 28));
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.09);
+            } catch (e) {}
+        }
+
+        function setupAmbienceAudioGraph() {
+            if (ambienceNodes) return;
+            const ctx = ensureAudio();
+
+            // 1. Shovqin buferi (Yomg'ir va Vinil shitirlashi uchun)
+            const bufSize = ctx.sampleRate * 3;
+            const noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+            const out = noiseBuf.getChannelData(0);
+            for (let i = 0; i < bufSize; i++) {
+                const r = Math.random();
+                // Vinil chang zarralari + yumshoq oq shovqin
+                out[i] = (r > 0.996 ? (Math.random() * 2 - 1) * 0.9 : (Math.random() * 2 - 1) * 0.08);
+            }
+
+            // Vinil Crackle kanali
+            const crackleSrc = ctx.createBufferSource();
+            crackleSrc.buffer = noiseBuf;
+            crackleSrc.loop = true;
+            const crackleFilter = ctx.createBiquadFilter();
+            crackleFilter.type = 'bandpass';
+            crackleFilter.frequency.value = 1900;
+            const crackleGain = ctx.createGain();
+            crackleGain.gain.value = 0;
+            crackleSrc.connect(crackleFilter);
+            crackleFilter.connect(crackleGain);
+            crackleGain.connect(ctx.destination);
+            crackleSrc.start();
+
+            // Yomg'ir kanali
+            const rainBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+            const rData = rainBuf.getChannelData(0);
+            let last = 0;
+            for (let i = 0; i < bufSize; i++) {
+                const w = Math.random() * 2 - 1;
+                rData[i] = (last + 0.06 * w) / 1.06;
+                last = rData[i];
+            }
+            const rainSrc = ctx.createBufferSource();
+            rainSrc.buffer = rainBuf;
+            rainSrc.loop = true;
+            const rainFilter = ctx.createBiquadFilter();
+            rainFilter.type = 'highpass';
+            rainFilter.frequency.value = 950;
+            const rainGain = ctx.createGain();
+            rainGain.gain.value = 0;
+            rainSrc.connect(rainFilter);
+            rainFilter.connect(rainGain);
+            rainGain.connect(ctx.destination);
+            rainSrc.start();
+
+            ambienceNodes = { crackleGain, rainGain };
+        }
+
+        // Poyezd relsi "tuk-tuk... tuk-tuk" va kafe qo'ng'irog'i ritmi
+        setInterval(() => {
+            if (!isVinylPlaying) return;
+            const trainVol = parseInt(document.getElementById('vol-train').value) / 100;
+            if (trainVol > 0.02) {
+                triggerTrainTrackClick(trainVol);
+                setTimeout(() => triggerTrainTrackClick(trainVol * 0.78), 190);
+            }
+
+            const cafeVol = parseInt(document.getElementById('vol-cafe').value) / 100;
+            if (cafeVol > 0.05 && Math.random() < cafeVol * 0.45) {
+                triggerCafeBellChime(cafeVol);
+            }
+        }, 1250);
+
+        function triggerTrainTrackClick(vol) {
+            try {
+                const ctx = ensureAudio();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(92, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(34, ctx.currentTime + 0.09);
+                gain.gain.setValueAtTime(vol * 0.24, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.12);
+            } catch (e) {}
+        }
+
+        function triggerCafeBellChime(vol) {
+            try {
+                const ctx = ensureAudio();
+                const notes = [880, 1046.5, 1318.5];
+                const freq = notes[Math.floor(Math.random() * notes.length)];
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol * 0.06, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0005, ctx.currentTime + 0.9);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.95);
+            } catch (e) {}
+        }
+
+        function playWarmLofiChord(freqs, durationSec) {
+            try {
+                const ctx = ensureAudio();
+                const now = ctx.currentTime;
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(780, now);
+                filter.connect(ctx.destination);
+
+                freqs.forEach((f, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = idx === 0 ? 'triangle' : 'sine';
+                    // Issiq analog detune (vinil tebranishi)
+                    osc.frequency.setValueAtTime(f * (1 + (Math.random() - 0.5) * 0.004), now);
+
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(0.055, now + 0.18);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+                    osc.connect(gain);
+                    gain.connect(filter);
+                    osc.start(now + idx * 0.03);
+                    osc.stop(now + durationSec + 0.05);
+                });
+            } catch (e) {}
+        }
+
+        function restartLofiChordLoop() {
+            if (chordTimer) clearInterval(chordTimer);
+            const rec = VINYL_RECORDS[currentRecordIdx];
+            const stepMs = Math.round((60 / rec.bpm) * 4 * 1000);
+            const playStep = () => {
+                if (!isVinylPlaying) return;
+                const chord = rec.chords[chordStep % rec.chords.length];
+                playWarmLofiChord(chord, stepMs / 1000);
+                chordStep++;
+            };
+            playStep();
+            chordTimer = setInterval(playStep, stepMs);
+        }
+
+        function toggleVinylPlayback() {
+            isVinylPlaying = !isVinylPlaying;
+            const arm = document.getElementById('vinyl-tonearm');
+            const badge = document.getElementById('turntable-status-badge');
+            const icon = document.getElementById('vinyl-play-icon');
+            const text = document.getElementById('vinyl-play-text');
+
+            if (isVinylPlaying) {
+                setupAmbienceAudioGraph();
+                updateLofiMixer();
+                playNeedleDropSound();
+                arm.style.transform = 'rotate(11deg)';
+                badge.textContent = '● EFIRDA (LO-FI)';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/20 border border-emerald-400 text-emerald-300';
+                icon.textContent = '⏸';
+                text.textContent = 'To‘xtatish (Pause)';
+                restartLofiChordLoop();
+            } else {
+                arm.style.transform = 'rotate(-28deg)';
+                badge.textContent = '● TO‘XTATILGAN';
+                badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#140E0C] border border-amber-500/30 text-amber-300';
+                icon.textContent = '▶';
+                text.textContent = 'Ignani Tushirish (Play)';
+                if (chordTimer) clearInterval(chordTimer);
+                if (ambienceNodes) {
+                    ambienceNodes.crackleGain.gain.value = 0;
+                    ambienceNodes.rainGain.gain.value = 0;
+                }
+            }
+        }
+
+        function updateLofiMixer() {
+            const c = parseInt(document.getElementById('vol-crackle').value);
+            const t = parseInt(document.getElementById('vol-train').value);
+            const r = parseInt(document.getElementById('vol-rain').value);
+            const f = parseInt(document.getElementById('vol-cafe').value);
+
+            document.getElementById('vol-crackle-val').textContent = c + '%';
+            document.getElementById('vol-train-val').textContent = t + '%';
+            document.getElementById('vol-rain-val').textContent = r + '%';
+            document.getElementById('vol-cafe-val').textContent = f + '%';
+
+            if (ambienceNodes && isVinylPlaying) {
+                ambienceNodes.crackleGain.gain.value = (c / 100) * 0.35;
+                ambienceNodes.rainGain.gain.value = (r / 100) * 0.25;
+            }
+        }
+
+        // Vinil plastinkani barmoq/sichqoncha bilan aylantirish (Scratch)
+        const vinylEl = document.getElementById('vinyl-disc');
+        function getPointerAngle(e, el) {
+            const rect = el.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            return Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI);
+        }
+
+        vinylEl.addEventListener('pointerdown', (e) => {
+            isScratching = true;
+            lastScratchAngle = getPointerAngle(e, vinylEl);
+            vinylEl.setPointerCapture(e.pointerId);
+        });
+
+        vinylEl.addEventListener('pointermove', (e) => {
+            if (!isScratching) return;
+            const ang = getPointerAngle(e, vinylEl);
+            let delta = ang - lastScratchAngle;
+            if (delta > 180) delta -= 360;
+            if (delta < -180) delta += 360;
+            vinylAngle = (vinylAngle + delta) % 360;
+            vinylEl.style.transform = `rotate(${vinylAngle}deg)`;
+            lastScratchAngle = ang;
+            if (Math.abs(delta) > 2) playScratchSound(delta);
+        });
+
+        vinylEl.addEventListener('pointerup', () => {
+            isScratching = false;
+        });
+
+        function animateVinylSpin() {
+            if (isVinylPlaying && !isScratching) {
+                const bpm = VINYL_RECORDS[currentRecordIdx].bpm;
+                vinylAngle = (vinylAngle + (bpm / 45)) % 360;
+                vinylEl.style.transform = `rotate(${vinylAngle}deg)`;
+            }
+            requestAnimationFrame(animateVinylSpin);
+        }
+
+        /* ==========================================================================
+           2. TUNGI DERAZA MANZARASI (INTERACTIVE NIGHT TRAIN PANORAMIC WINDOW)
+           ========================================================================== */
+        const winCanvas = document.getElementById('train-window-canvas');
+        const winCtx = winCanvas.getContext('2d');
+
+        // Bug'langan oyna uchun alohida offscreen qatlam
+        const fogLayer = document.createElement('canvas');
+        const fogCtx = fogLayer.getContext('2d');
+
+        let winWeather = 'rain';
+        let stars = [];
+        let shootingStar = null;
+        let weatherDrops = [];
+        let poleOffset = 0;
+        let hillOffset = 0;
+        let cityOffset = 0;
+        let isWipingFog = false;
+
+        function resizeTrainWindow() {
+            const rect = winCanvas.parentElement.getBoundingClientRect();
+            winCanvas.width = rect.width || 680;
+            winCanvas.height = rect.height || 380;
+            fogLayer.width = winCanvas.width;
+            fogLayer.height = winCanvas.height;
+            fillFogLayer();
+
+            if (stars.length === 0) {
+                stars = Array.from({ length: 65 }, () => ({
+                    x: Math.random() * winCanvas.width,
+                    y: Math.random() * (winCanvas.height * 0.55),
+                    r: 0.7 + Math.random() * 1.6,
+                    twinkle: Math.random() * Math.PI * 2
+                }));
+            }
+            if (weatherDrops.length === 0) {
+                weatherDrops = Array.from({ length: 90 }, () => ({
+                    x: Math.random() * winCanvas.width,
+                    y: Math.random() * winCanvas.height,
+                    len: 10 + Math.random() * 18,
+                    speed: 4 + Math.random() * 6
+                }));
+            }
+        }
+
+        function fillFogLayer() {
+            fogCtx.globalCompositeOperation = 'source-over';
+            fogCtx.fillStyle = 'rgba(218, 232, 242, 0.82)';
+            fogCtx.fillRect(0, 0, fogLayer.width, fogLayer.height);
+
+            // Oyna chetlarida iliq kondensat
+            const grad = fogCtx.createRadialGradient(
+                fogLayer.width / 2, fogLayer.height / 2, 40,
+                fogLayer.width / 2, fogLayer.height / 2, fogLayer.width * 0.65
+            );
+            grad.addColorStop(0, 'rgba(200, 220, 235, 0.25)');
+            grad.addColorStop(1, 'rgba(245, 239, 230, 0.75)');
+            fogCtx.fillStyle = grad;
+            fogCtx.fillRect(0, 0, fogLayer.width, fogLayer.height);
+        }
+
+        function resetWindowFog() {
+            fillFogLayer();
+            if (winWeather !== 'fog') setWindowWeather('fog');
+            showToast('Deraza oynasi qaytadan bug‘landi!', '#6EE7B7');
+        }
+
+        function setWindowWeather(mode) {
+            winWeather = mode;
+            ['rain', 'snow', 'clear', 'fog'].forEach(w => {
+                document.getElementById(`weather-btn-${w}`).className =
+                    w === mode ? 'btn-brass px-3 py-1.5 rounded-xl text-xs' : 'btn-wood px-3 py-1.5 rounded-xl text-xs';
+            });
+
+            const hint = document.getElementById('fog-wipe-hint');
+            if (mode === 'fog') {
+                fillFogLayer();
+                hint.classList.remove('hidden');
+            } else {
+                hint.classList.add('hidden');
+            }
+        }
+
+        function updateTrainSpeedLabel() {
+            const spd = parseInt(document.getElementById('train-speed-slider').value);
+            const tag = spd === 0 ? 'Bekatda To‘xtagan' : spd < 80 ? 'Sokin Yurish' : spd < 160 ? 'Ekspress' : 'Tezyurar';
+            document.getElementById('speed-slider-label').textContent = `${spd} km/soat (${tag})`;
+            document.getElementById('window-speed-badge').textContent = `${spd} km/soat`;
+        }
+
+        // Bug'langan oynani barmoq/sichqoncha bilan artish
+        function wipeFogAt(x, y) {
+            if (winWeather !== 'fog') return;
+            fogCtx.save();
+            fogCtx.globalCompositeOperation = 'destination-out';
+            const rad = fogCtx.createRadialGradient(x, y, 4, x, y, 28);
+            rad.addColorStop(0, 'rgba(0,0,0,1)');
+            rad.addColorStop(1, 'rgba(0,0,0,0)');
+            fogCtx.fillStyle = rad;
+            fogCtx.beginPath();
+            fogCtx.arc(x, y, 28, 0, Math.PI * 2);
+            fogCtx.fill();
+            fogCtx.restore();
+        }
+
+        winCanvas.addEventListener('pointerdown', (e) => {
+            isWipingFog = true;
+            const rect = winCanvas.getBoundingClientRect();
+            wipeFogAt(e.clientX - rect.left, e.clientY - rect.top);
+        });
+        winCanvas.addEventListener('pointermove', (e) => {
+            if (!isWipingFog) return;
+            const rect = winCanvas.getBoundingClientRect();
+            wipeFogAt(e.clientX - rect.left, e.clientY - rect.top);
+        });
+        winCanvas.addEventListener('pointerup', () => isWipingFog = false);
+
+        function animateTrainWindowLoop() {
+            const w = winCanvas.width;
+            const h = winCanvas.height;
+            const speed = parseInt(document.getElementById('train-speed-slider').value);
+            const speedFactor = speed / 55;
+
+            // 1. Tungi Osmon Gradiyenti
+            const skyGrad = winCtx.createLinearGradient(0, 0, 0, h);
+            skyGrad.addColorStop(0, '#060B1E');
+            skyGrad.addColorStop(0.55, '#0F1E42');
+            skyGrad.addColorStop(1, '#1B2A4A');
+            winCtx.fillStyle = skyGrad;
+            winCtx.fillRect(0, 0, w, h);
+
+            // 2. Yarim Oy va Yulduzlar
+            winCtx.save();
+            winCtx.beginPath();
+            winCtx.arc(w * 0.78, h * 0.2, 24, 0, Math.PI * 2);
+            winCtx.fillStyle = '#FEF3C7';
+            winCtx.shadowColor = '#FDE68A';
+            winCtx.shadowBlur = 24;
+            winCtx.fill();
+            winCtx.restore();
+
+            stars.forEach(s => {
+                s.twinkle += 0.04;
+                const alpha = 0.4 + Math.sin(s.twinkle) * 0.45;
+                winCtx.fillStyle = `rgba(255, 250, 230, ${alpha})`;
+                winCtx.beginPath();
+                winCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                winCtx.fill();
+            });
+
+            // Uchar yulduz
+            if (!shootingStar && Math.random() < 0.006) {
+                shootingStar = { x: Math.random() * w * 0.7, y: 20 + Math.random() * 80, vx: 8, vy: 3.5, life: 1 };
+            }
+            if (shootingStar) {
+                winCtx.strokeStyle = `rgba(253, 230, 138, ${shootingStar.life})`;
+                winCtx.lineWidth = 2;
+                winCtx.beginPath();
+                winCtx.moveTo(shootingStar.x, shootingStar.y);
+                winCtx.lineTo(shootingStar.x - 28, shootingStar.y - 12);
+                winCtx.stroke();
+                shootingStar.x += shootingStar.vx;
+                shootingStar.y += shootingStar.vy;
+                shootingStar.life -= 0.03;
+                if (shootingStar.life <= 0) shootingStar = null;
+            }
+
+            // 3. Uzoqdagi Tog'lar (Parallaks 1)
+            hillOffset = (hillOffset + speedFactor * 0.45) % w;
+            winCtx.fillStyle = '#091126';
+            winCtx.beginPath();
+            winCtx.moveTo(0, h);
+            for (let x = -w; x <= w * 2; x += 90) {
+                const px = x - hillOffset;
+                const py = h * 0.62 - Math.abs(Math.sin((x + 120) * 0.008)) * 65;
+                winCtx.lineTo(px, py);
+            }
+            winCtx.lineTo(w, h);
+            winCtx.closePath();
+            winCtx.fill();
+
+            // 4. Uzoqdagi Shahar / Qishloq Chiroqlari (Parallaks 2)
+            cityOffset = (cityOffset + speedFactor * 1.4) % 420;
+            for (let base = -420; base < w + 420; base += 420) {
+                const cx = base - cityOffset;
+                for (let b = 0; b < 7; b++) {
+                    const bx = cx + b * 24;
+                    const bh = 22 + ((b * 17) % 34);
+                    winCtx.fillStyle = '#070C1B';
+                    winCtx.fillRect(bx, h * 0.74 - bh, 18, bh);
+                    // Issiq deraza chiroqlari
+                    winCtx.fillStyle = b % 2 === 0 ? '#FBBF24' : '#FDE68A';
+                    winCtx.fillRect(bx + 4, h * 0.74 - bh + 6, 4, 4);
+                    winCtx.fillRect(bx + 10, h * 0.74 - bh + 14, 4, 4);
+                }
+            }
+
+            // 5. Yer va Telegraf Ustunlari (Parallaks 3 - Tez o'tuvchi)
+            winCtx.fillStyle = '#050814';
+            winCtx.fillRect(0, h * 0.74, w, h * 0.26);
+
+            poleOffset = (poleOffset + speedFactor * 7.5) % 260;
+            for (let px = w + 260 - poleOffset; px > -60; px -= 260) {
+                winCtx.strokeStyle = '#1E293B';
+                winCtx.lineWidth = 4;
+                winCtx.beginPath();
+                winCtx.moveTo(px, h * 0.36);
+                winCtx.lineTo(px, h * 0.88);
+                winCtx.stroke();
+
+                // Ustun ko'ndalang yog'ochi
+                winCtx.beginPath();
+                winCtx.moveTo(px - 14, h * 0.4);
+                winCtx.lineTo(px + 14, h * 0.4);
+                winCtx.stroke();
+            }
+
+            // 6. Ob-havo Effekti (Yomg'ir yoki Qor)
+            if (winWeather === 'rain' || winWeather === 'fog') {
+                winCtx.strokeStyle = 'rgba(186, 230, 253, 0.45)';
+                winCtx.lineWidth = 1.4;
+                weatherDrops.forEach(d => {
+                    d.x -= (1.5 + speedFactor * 2.5);
+                    d.y += d.speed * 1.4;
+                    if (d.y > h) { d.y = -20; d.x = Math.random() * w; }
+                    if (d.x < 0) d.x += w;
+                    winCtx.beginPath();
+                    winCtx.moveTo(d.x, d.y);
+                    winCtx.lineTo(d.x - speedFactor * 2, d.y + d.len);
+                    winCtx.stroke();
+                });
+            } else if (winWeather === 'snow') {
+                winCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                weatherDrops.forEach((d, idx) => {
+                    d.x -= (0.8 + speedFactor * 1.6) + Math.sin(performance.now() * 0.002 + idx) * 0.5;
+                    d.y += d.speed * 0.35;
+                    if (d.y > h) { d.y = -10; d.x = Math.random() * w; }
+                    if (d.x < 0) d.x += w;
+                    winCtx.beginPath();
+                    winCtx.arc(d.x, d.y, 2.4, 0, Math.PI * 2);
+                    winCtx.fill();
+                });
+            }
+
+            // 7. Bug'langan Oyna Qatlami
+            if (winWeather === 'fog') {
+                winCtx.drawImage(fogLayer, 0, 0);
+            }
+
+            // 8. Vagon Ichki Chirog'ining Oynadagi Iliq Aksi
+            const glare = winCtx.createLinearGradient(0, 0, w, h);
+            glare.addColorStop(0, 'rgba(251, 191, 36, 0.09)');
+            glare.addColorStop(0.5, 'rgba(255, 255, 255, 0.02)');
+            glare.addColorStop(1, 'rgba(245, 158, 11, 0.07)');
+            winCtx.fillStyle = glare;
+            winCtx.fillRect(0, 0, w, h);
+
+            requestAnimationFrame(animateTrainWindowLoop);
+        }
+
+        /* ==========================================================================
+           3. BARISTA & CHOYXONA LABORATORIYASI (DRINK CRAFT SIMULATOR)
+           ========================================================================== */
+        const DRINK_BASES = [
+            { id: 'espresso', name: '☕ Espresso', color: '#3E1F14', sweet: 20, bitter: 85, warmth: 95, energy: 95 },
+            { id: 'greentea', name: '🍵 Ko‘k Choy', color: '#A3B86C', sweet: 35, bitter: 40, warmth: 85, energy: 65 },
+            { id: 'matcha', name: '🌿 Matcha', color: '#4ADE80', sweet: 45, bitter: 50, warmth: 80, energy: 80 },
+            { id: 'cocoa', name: '🍫 Issiq Shokolad', color: '#5C2E1E', sweet: 85, bitter: 30, warmth: 95, energy: 60 }
+        ];
+
+        const DRINK_TOPPINGS = [
+            { id: 'foam', name: '☁️ Sut Ko‘pigi', color: '#FBF8F3', sweet: 15, warmth: 5 },
+            { id: 'cream', name: '🍦 Qaymoq', color: '#FDE68A', sweet: 25, warmth: 0 },
+            { id: 'ice', name: '🧊 Muz Kubiklari', color: '#BAE6FD', sweet: 0, warmth: -65 }
+        ];
+
+        const DRINK_SPICES = [
+            { id: 'cinnamon', name: '🪵 Dolchin', titlePrefix: 'Dolchinli', sweet: 10 },
+            { id: 'cardamom', name: '🌱 Kardamon', titlePrefix: 'Sharqona', sweet: 5 },
+            { id: 'caramel', name: '🍯 Karamel', titlePrefix: 'Karamelli', sweet: 25 },
+            { id: 'honey', name: '🐝 Tog‘ Asali', titlePrefix: 'Asalli', sweet: 22 }
+        ];
+
+        let selectedBase = DRINK_BASES[0];
+        let selectedTopping = DRINK_TOPPINGS[0];
+        let selectedSpice = DRINK_SPICES[0];
+        let steamParticles = [];
+
+        function initBaristaUI() {
+            document.getElementById('drink-base-options').innerHTML = DRINK_BASES.map(b => `
+                <button onclick="pickDrinkBase('${b.id}')" id="base-btn-${b.id}"
+                    class="py-1.5 px-2.5 rounded-xl text-xs font-semibold text-left ${b.id === selectedBase.id ? 'btn-brass' : 'btn-wood'}">
+                    ${b.name}
+                </button>
+            `).join('');
+
+            document.getElementById('drink-topping-options').innerHTML = DRINK_TOPPINGS.map(t => `
+                <button onclick="pickDrinkTopping('${t.id}')" id="top-btn-${t.id}"
+                    class="py-1.5 px-2 rounded-xl text-[11px] font-semibold text-center ${t.id === selectedTopping.id ? 'btn-sage' : 'btn-wood'}">
+                    ${t.name}
+                </button>
+            `).join('');
+
+            document.getElementById('drink-spice-options').innerHTML = DRINK_SPICES.map(s => `
+                <button onclick="pickDrinkSpice('${s.id}')" id="spice-btn-${s.id}"
+                    class="py-1.5 px-2.5 rounded-xl text-xs font-semibold text-left ${s.id === selectedSpice.id ? 'btn-brass' : 'btn-wood'}">
+                    ${s.name}
+                </button>
+            `).join('');
+
+            updateDrinkProfile();
+        }
+
+        function pickDrinkBase(id) {
+            selectedBase = DRINK_BASES.find(x => x.id === id);
+            DRINK_BASES.forEach(b => {
+                document.getElementById(`base-btn-${b.id}`).className =
+                    `py-1.5 px-2.5 rounded-xl text-xs font-semibold text-left ${b.id === id ? 'btn-brass' : 'btn-wood'}`;
+            });
+            updateDrinkProfile();
+        }
+
+        function pickDrinkTopping(id) {
+            selectedTopping = DRINK_TOPPINGS.find(x => x.id === id);
+            DRINK_TOPPINGS.forEach(t => {
+                document.getElementById(`top-btn-${t.id}`).className =
+                    `py-1.5 px-2 rounded-xl text-[11px] font-semibold text-center ${t.id === id ? 'btn-sage' : 'btn-wood'}`;
+            });
+            updateDrinkProfile();
+        }
+
+        function pickDrinkSpice(id) {
+            selectedSpice = DRINK_SPICES.find(x => x.id === id);
+            DRINK_SPICES.forEach(s => {
+                document.getElementById(`spice-btn-${s.id}`).className =
+                    `py-1.5 px-2.5 rounded-xl text-xs font-semibold text-left ${s.id === id ? 'btn-brass' : 'btn-wood'}`;
+            });
+            updateDrinkProfile();
+        }
+
+        function updateDrinkProfile() {
+            const clamp = v => Math.max(10, Math.min(100, v));
+            const sweet = clamp(selectedBase.sweet + selectedTopping.sweet + selectedSpice.sweet);
+            const bitter = clamp(selectedBase.bitter);
+            const warmth = clamp(selectedBase.warmth + selectedTopping.warmth);
+            const energy = clamp(selectedBase.energy);
+
+            document.getElementById('bar-sweet').style.width = sweet + '%';
+            document.getElementById('bar-bitter').style.width = bitter + '%';
+            document.getElementById('bar-warmth').style.width = warmth + '%';
+            document.getElementById('bar-energy').style.width = energy + '%';
+
+            const cleanBase = selectedBase.name.replace(/^[^\s]+\s/, '');
+            const tempWord = selectedTopping.id === 'ice' ? 'Muzdek' : 'Issiq';
+            document.getElementById('crafted-drink-title').textContent =
+                `«${selectedSpice.titlePrefix} ${tempWord} ${cleanBase}»`;
+        }
+
+        function serveCraftedDrink() {
+            const title = document.getElementById('crafted-drink-title').textContent;
+            const time = new Date().toTimeString().slice(0, 5);
+            document.getElementById('barista-receipt-log').textContent = `Chek [${time}]: ${title} — Stol №04 ga yetkazildi!`;
+            triggerCafeBellChime(0.45);
+            showToast(`Barista buyurtmangizni tayyorladi: ${title}`, '#FBBF24');
+        }
+
+        const cupCanvas = document.getElementById('barista-cup-canvas');
+        const cupCtx = cupCanvas.getContext('2d');
+
+        function animateBaristaCupLoop() {
+            const rect = cupCanvas.parentElement.getBoundingClientRect();
+            if (cupCanvas.width !== rect.width) {
+                cupCanvas.width = rect.width || 240;
+                cupCanvas.height = rect.height || 250;
+            }
+            const w = cupCanvas.width;
+            const h = cupCanvas.height;
+            cupCtx.clearRect(0, 0, w, h);
+
+            const cx = w / 2;
+            const topY = 78;
+            const botY = 186;
+
+            // Issiq ichimlik bug'i (agar muz bo'lmasa)
+            if (selectedTopping.id !== 'ice') {
+                if (Math.random() < 0.25) {
+                    steamParticles.push({ x: cx + (Math.random() - 0.5) * 34, y: topY - 4, vy: -0.75, alpha: 0.75 });
+                }
+            }
+            for (let i = steamParticles.length - 1; i >= 0; i--) {
+                const sp = steamParticles[i];
+                sp.y += sp.vy;
+                sp.x += Math.sin(sp.y * 0.08) * 0.5;
+                sp.alpha -= 0.014;
+                if (sp.alpha <= 0) {
+                    steamParticles.splice(i, 1);
+                    continue;
+                }
+                cupCtx.beginPath();
+                cupCtx.arc(sp.x, sp.y, 6, 0, Math.PI * 2);
+                cupCtx.fillStyle = `rgba(251, 248, 243, ${sp.alpha * 0.45})`;
+                cupCtx.fill();
+            }
+
+            // Suyuqlik asosi (stakan ichida)
+            cupCtx.save();
+            cupCtx.beginPath();
+            cupCtx.moveTo(cx - 44, topY + 14);
+            cupCtx.lineTo(cx + 44, topY + 14);
+            cupCtx.lineTo(cx + 34, botY - 4);
+            cupCtx.lineTo(cx - 34, botY - 4);
+            cupCtx.closePath();
+            cupCtx.fillStyle = selectedBase.color;
+            cupCtx.fill();
+
+            // Yuqori qatlam (Sut ko'pigi, Qaymoq yoki Muz)
+            if (selectedTopping.id === 'ice') {
+                cupCtx.fillStyle = 'rgba(186, 230, 253, 0.78)';
+                cupCtx.fillRect(cx - 26, topY + 18, 20, 20);
+                cupCtx.fillRect(cx + 4, topY + 24, 20, 20);
+            } else {
+                cupCtx.fillStyle = selectedTopping.color;
+                cupCtx.fillRect(cx - 44, topY + 6, 88, 16);
+            }
+            cupCtx.restore();
+
+            // Shisha stakan konturi va dastasi
+            cupCtx.strokeStyle = 'rgba(251, 248, 243, 0.75)';
+            cupCtx.lineWidth = 3;
+            cupCtx.beginPath();
+            cupCtx.moveTo(cx - 46, topY);
+            cupCtx.lineTo(cx - 35, botY);
+            cupCtx.lineTo(cx + 35, botY);
+            cupCtx.lineTo(cx + 46, topY);
+            cupCtx.stroke();
+
+            // Stakan dastasi
+            cupCtx.beginPath();
+            cupCtx.arc(cx + 42, (topY + botY) / 2, 20, -Math.PI / 2, Math.PI / 2);
+            cupCtx.stroke();
+
+            requestAnimationFrame(animateBaristaCupLoop);
+        }
+
+        /* ==========================================================================
+           4. YO'LOVCHI KUNDALIGI & VINTAGE CHIPTALAR (LOCALSTORAGE)
+           ========================================================================== */
+        const TICKETS_STORAGE_KEY = 'kino_lofi_passenger_tickets_v1';
+        let activeTicketFilter = 'Barchasi';
+
+        const DEFAULT_TICKETS = [
+            {
+                id: 1,
+                stamp: 'SAMARQAND',
+                note: 'Registon chiroqlari uzoqdan miltillab ko‘rindi, vagon ichida esa issiq dolchinli qahva hidi.',
+                date: '10.12.2026 • 23:15',
+                seat: 'Vagon 04 / O‘rin 12'
+            },
+            {
+                id: 2,
+                stamp: 'BUXORO',
+                note: 'Tungi ekspress relslari ritmi ostida yangi loyiha g‘oyalarini qog‘ozga tushirdim.',
+                date: '10.12.2026 • 23:38',
+                seat: 'Vagon 04 / O‘rin 07'
+            }
+        ];
+
+        function loadTickets() {
+            try {
+                const raw = localStorage.getItem(TICKETS_STORAGE_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return DEFAULT_TICKETS;
+        }
+
+        function saveTickets(list) {
+            localStorage.setItem(TICKETS_STORAGE_KEY, JSON.stringify(list));
+            renderTickets();
+        }
+
+        function playStampSound() {
+            try {
+                const ctx = ensureAudio();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(160, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(48, ctx.currentTime + 0.09);
+                gain.gain.setValueAtTime(0.16, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.11);
+            } catch (e) {}
+        }
+
+        function issuePassengerTicket(e) {
+            e.preventDefault();
+            const stamp = document.getElementById('ticket-stamp-select').value;
+            const input = document.getElementById('ticket-note-input');
+            const note = input.value.trim();
+            if (!note) return;
+
+            const now = new Date();
+            const dateStr = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}.${now.getFullYear()} • ${now.toTimeString().slice(0, 5)}`;
+            const seatNum = String(1 + Math.floor(Math.random() * 36)).padStart(2, '0');
+
+            const list = loadTickets();
+            list.unshift({
+                id: Date.now(),
+                stamp,
+                note,
+                date: dateStr,
+                seat: `Vagon 04 / O‘rin ${seatNum}`
+            });
+            input.value = '';
+            saveTickets(list);
+            playStampSound();
+            showToast(`«${stamp}» muhri bilan yangi chipta berildi!`, '#6EE7B7');
+        }
+
+        function tearTicket(id) {
+            const list = loadTickets().filter(t => t.id !== id);
+            saveTickets(list);
+            playStampSound();
+            showToast('Chipta perforatsiya chizig‘idan yirtib arxivlandi.');
+        }
+
+        function filterTickets(stamp) {
+            activeTicketFilter = stamp;
+            document.querySelectorAll('#ticket-filter-pills button').forEach(btn => {
+                const isMatch = btn.textContent.toUpperCase() === stamp.toUpperCase();
+                btn.className = isMatch ? 'btn-brass px-2.5 py-1 rounded-lg text-[11px]' : 'btn-wood px-2.5 py-1 rounded-lg text-[11px]';
+            });
+            renderTickets();
+        }
+
+        function renderTickets() {
+            const container = document.getElementById('tickets-list-container');
+            const all = loadTickets();
+            document.getElementById('tickets-total-badge').textContent = `${all.length} ta chipta`;
+
+            const filtered = all.filter(t => activeTicketFilter === 'Barchasi' || t.stamp === activeTicketFilter);
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-6 text-xs font-mono text-cream-200/60">Ushbu yo‘nalish bo‘yicha chiptalar topilmadi.</div>`;
+                return;
+            }
+
+            const stampColors = {
+                SAMARQAND: 'border-amber-700 text-amber-800',
+                BUXORO: 'border-emerald-800 text-emerald-900',
+                XIVA: 'border-rose-800 text-rose-900',
+                CHIMYON: 'border-sky-800 text-sky-900',
+                KOSMOS: 'border-indigo-900 text-indigo-950'
+            };
+
+            container.innerHTML = filtered.map(t => `
+                <div class="vintage-ticket p-3.5 flex flex-col justify-between gap-2.5">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 border-2 rounded font-mono text-[10px] font-bold tracking-widest -rotate-2 ${stampColors[t.stamp] || stampColors.SAMARQAND}">
+                                ★ ${t.stamp} ★
+                            </span>
+                            <span class="font-mono text-[10px] text-mahogany-700">${t.seat}</span>
+                        </div>
+                        <p class="font-serif text-xs sm:text-sm text-mahogany-950 mt-2 leading-snug">«${t.note}»</p>
+                    </div>
+
+                    <div class="ticket-perforation pt-2 flex items-center justify-between text-[10px] font-mono text-mahogany-700">
+                        <span>${t.date}</span>
+                        <button onclick="tearTicket(${t.id})" class="text-rose-700 hover:underline font-bold">✂ Yirtish</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ==========================================================================
+           5. KUPE SHAXMATI & REVERSI (OTHELLO VS PROVODNIK AI)
+           ========================================================================== */
+        const EMPTY = 0, PLAYER = 1, AI = 2;
+        const DIRS = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+        const WEIGHTS = [
+            [100, -20, 10,  5,  5, 10, -20, 100],
+            [-20, -50, -2, -2, -2, -2, -50, -20],
+            [ 10,  -2,  5,  1,  1,  5,  -2,  10],
+            [  5,  -2,  1,  0,  0,  1,  -2,   5],
+            [  5,  -2,  1,  0,  0,  1,  -2,   5],
+            [ 10,  -2,  5,  1,  1,  5,  -2,  10],
+            [-20, -50, -2, -2, -2, -2, -50, -20],
+            [100, -20, 10,  5,  5, 10, -20, 100]
+        ];
+
+        let board = [];
+        let turn = PLAYER;
+        let boardHistory = [];
+        let gameOver = false;
+
+        function initReversiGame() {
+            board = Array.from({ length: 8 }, () => Array(8).fill(EMPTY));
+            board[3][3] = AI;
+            board[3][4] = PLAYER;
+            board[4][3] = PLAYER;
+            board[4][4] = AI;
+            turn = PLAYER;
+            boardHistory = [];
+            gameOver = false;
+            renderReversiBoard();
+        }
+
+        function getFlips(b, r, c, who) {
+            if (b[r][c] !== EMPTY) return [];
+            const opp = who === PLAYER ? AI : PLAYER;
+            let totalFlips = [];
+
+            for (const [dr, dc] of DIRS) {
+                let nr = r + dr, nc = c + dc;
+                let line = [];
+                while (nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && b[nr][nc] === opp) {
+                    line.push([nr, nc]);
+                    nr += dr;
+                    nc += dc;
+                }
+                if (line.length > 0 && nr >= 0 && nr < 8 && nc >= 0 && nc < 8 && b[nr][nc] === who) {
+                    totalFlips = totalFlips.concat(line);
+                }
+            }
+            return totalFlips;
+        }
+
+        function getValidMoves(b, who) {
+            const moves = [];
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const flips = getFlips(b, r, c, who);
+                    if (flips.length > 0) moves.push({ r, c, flips });
+                }
+            }
+            return moves;
+        }
+
+        function handleReversiCellClick(r, c) {
+            if (gameOver || turn !== PLAYER) return;
+            const flips = getFlips(board, r, c, PLAYER);
+            if (flips.length === 0) return;
+
+            // Holatni orqaga qaytarish uchun saqlash
+            boardHistory.push(board.map(row => [...row]));
+
+            board[r][c] = PLAYER;
+            flips.forEach(([fr, fc]) => board[fr][fc] = PLAYER);
+            playWoodPieceSound(340);
+
+            turn = AI;
+            renderReversiBoard();
+            setTimeout(processAiTurn, 520);
+        }
+
+        function processAiTurn() {
+            if (gameOver) return;
+            const aiMoves = getValidMoves(board, AI);
+            if (aiMoves.length === 0) {
+                if (getValidMoves(board, PLAYER).length === 0) {
+                    finishReversiGame();
+                } else {
+                    turn = PLAYER;
+                    renderReversiBoard();
+                    showToast('Provodnik AI da yurish yo‘q — navbat yana sizda!', '#FBBF24');
+                }
+                return;
+            }
+
+            const level = document.getElementById('reversi-ai-level').value;
+            let chosen = aiMoves[0];
+            if (level === 'easy') {
+                chosen = aiMoves[Math.floor(Math.random() * aiMoves.length)];
+            } else {
+                let bestScore = -Infinity;
+                aiMoves.forEach(m => {
+                    const score = WEIGHTS[m.r][m.c] + m.flips.length * 4;
+                    if (score > bestScore) {
+                        bestScore = score;
+                        chosen = m;
+                    }
+                });
+            }
+
+            board[chosen.r][chosen.c] = AI;
+            chosen.flips.forEach(([fr, fc]) => board[fr][fc] = AI);
+            playWoodPieceSound(240);
+
+            if (getValidMoves(board, PLAYER).length === 0) {
+                if (getValidMoves(board, AI).length === 0) {
+                    finishReversiGame();
+                    return;
+                } else {
+                    renderReversiBoard();
+                    showToast('Sizda bo‘sh yurish yo‘q — Provodnik AI yana yuradi.');
+                    setTimeout(processAiTurn, 650);
+                    return;
+                }
+            }
+
+            turn = PLAYER;
+            renderReversiBoard();
+        }
+
+        function undoReversiMove() {
+            if (boardHistory.length === 0 || turn !== PLAYER) return;
+            board = boardHistory.pop();
+            gameOver = false;
+            renderReversiBoard();
+            showToast('Oxirgi yurish qaytarildi.');
+        }
+
+        function finishReversiGame() {
+            gameOver = true;
+            renderReversiBoard();
+            let pCount = 0, aCount = 0;
+            board.forEach(row => row.forEach(v => {
+                if (v === PLAYER) pCount++;
+                if (v === AI) aCount++;
+            }));
+            const banner = document.getElementById('reversi-turn-banner');
+            if (pCount > aCount) {
+                banner.textContent = `🏆 Tabriklaymiz! Siz ${pCount} : ${aCount} hisobida g‘alaba qozondingiz!`;
+                showToast('Ajoyib g‘alaba! Provodnik sizni tabriklaydi.', '#4ADE80');
+            } else if (aCount > pCount) {
+                banner.textContent = `🚂 Provodnik AI ${aCount} : ${pCount} hisobida g‘olib bo‘ldi. Yana urinib ko‘ring!`;
+            } else {
+                banner.textContent = `🤝 Do‘stona durang: ${pCount} : ${aCount}!`;
+            }
+        }
+
+        function playWoodPieceSound(freq) {
+            try {
+                const ctx = ensureAudio();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(95, ctx.currentTime + 0.06);
+                gain.gain.setValueAtTime(0.14, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.08);
+            } catch (e) {}
+        }
+
+        function renderReversiBoard() {
+            const grid = document.getElementById('reversi-board-grid');
+            const validMoves = turn === PLAYER && !gameOver ? getValidMoves(board, PLAYER) : [];
+            const validSet = new Set(validMoves.map(m => `${m.r},${m.c}`));
+
+            let pScore = 0, aScore = 0;
+            let html = '';
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const cell = board[r][c];
+                    if (cell === PLAYER) pScore++;
+                    if (cell === AI) aScore++;
+
+                    const isHint = validSet.has(`${r},${c}`);
+                    html += `
+                        <button onclick="handleReversiCellClick(${r}, ${c})"
+                            class="aspect-square rounded-lg bg-[#24473A] hover:bg-[#2C5646] border border-emerald-950/60 flex items-center justify-center relative transition">
+                            ${cell === PLAYER ? `<span class="reversi-disc w-[78%] h-[78%] rounded-full bg-cream-50 border-2 border-amber-500 shadow-md"></span>` : ''}
+                            ${cell === AI ? `<span class="reversi-disc w-[78%] h-[78%] rounded-full bg-[#1C1411] border-2 border-amber-400 shadow-md"></span>` : ''}
+                            ${isHint ? `<span class="w-2.5 h-2.5 rounded-full bg-amber-400/75 animate-pulse"></span>` : ''}
+                        </button>
+                    `;
+                }
+            }
+
+            grid.innerHTML = html;
+            document.getElementById('reversi-score-player').textContent = pScore;
+            document.getElementById('reversi-score-ai').textContent = aScore;
+
+            if (!gameOver) {
+                document.getElementById('reversi-turn-banner').textContent =
+                    turn === PLAYER
+                        ? 'Sizning navbatingiz! Oltin nuqtali kataklardan birini tanlang.'
+                        : 'Provodnik AI o‘ylamoqda...';
+            }
+        }
+
+        /* ==========================================================================
+           6. BARCHA MODULLARNI ISHGA TUSHIRISH
+           ========================================================================== */
+        window.addEventListener('resize', resizeTrainWindow);
+
+        window.onload = function () {
+            updateCabinClockAndRoute();
+
+            initVinylRecordsUI();
+            animateVinylSpin();
+
+            resizeTrainWindow();
+            updateTrainSpeedLabel();
+            animateTrainWindowLoop();
+
+            initBaristaUI();
+            animateBaristaCupLoop();
+
+            renderTickets();
+            initReversiGame();
+        };
+    </script>
+</body>
+</html>
